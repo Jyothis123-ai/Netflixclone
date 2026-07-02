@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Netflix - Watch TV Shows Online, Watch Movies Online. Enjoy a premium, dark-themed immersive viewing experience.">
+  <meta name="keywords" content="Netflix, streaming, movies, TV shows, watch online, originals, entertainment">
+  <meta name="author" content="Netflix Inc.">
+  <meta property="og:title" content="Netflix - Browse">
+  <meta property="og:description" content="Watch your favorite shows and movies in high definition with a modern, responsive layout.">
+  <meta property="og:image" content="images/hero_banner.png">
+  <meta property="og:type" content="website">
+  <title>Netflix - Watch TV Shows & Movies Online</title>
+
+  <!-- Google Fonts - Outfit (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Loading Animation Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loader-container">
+      <div class="logo-spinner">
+        <svg viewBox="0 0 111 30" width="160" height="44" fill="#e50914" xmlns="http://www.w3.org/2000/svg" class="netflix-logo" aria-label="Netflix Logo">
+          <path d="M10.5 0h3.5v30h-3.5L3.5 9h-.1v21H0V0h3.5L10.4 21h.1V0zM22.5 13h5.4v3.5h-5.4v10H29V30h-10V0h10v3.5h-6.5v9.5zM36.4 3.5h-4.3V0h12v3.5h-4.3V30h-3.4V3.5zM48.2 0h10v3.5h-6.5v9.5H57v3.5h-5.3V30h-3.5V0zM61.3 0h3.5v26.5h6.3V30h-9.8V0zM74.4 0h3.5v30h-3.5V0zM83.5 0h3.6l4.7 13.5L96.4 0h3.6L93.5 15l6.5 15H96.4l-4.7-13.5L87 30h-3.6l6.6-15-6.5-15z"/>
+        </svg>
+      </div>
+      <div class="spinner-ring"></div>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header id="main-header" class="main-header">
+    <div class="header-container">
+      <div class="left-nav">
+        <!-- Netflix Brand Logo -->
+        <a href="#" class="brand-logo" id="logo-brand">
+          <svg viewBox="0 0 111 30" width="92" height="25" fill="#e50914" xmlns="http://www.w3.org/2000/svg" class="netflix-logo" aria-label="Netflix Logo">
+            <path d="M10.5 0h3.5v30h-3.5L3.5 9h-.1v21H0V0h3.5L10.4 21h.1V0zM22.5 13h5.4v3.5h-5.4v10H29V30h-10V0h10v3.5h-6.5v9.5zM36.4 3.5h-4.3V0h12v3.5h-4.3V30h-3.4V3.5zM48.2 0h10v3.5h-6.5v9.5H57v3.5h-5.3V30h-3.5V0zM61.3 0h3.5v26.5h6.3V30h-9.8V0zM74.4 0h3.5v30h-3.5V0zM83.5 0h3.6l4.7 13.5L96.4 0h3.6L93.5 15l6.5 15H96.4l-4.7-13.5L87 30h-3.6l6.6-15-6.5-15z"/>
+          </svg>
+        </a>
+        
+        <!-- Navigation Links -->
+        <nav class="nav-links-container" aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#" class="nav-link active" id="nav-home">Home</a></li>
+            <li><a href="#" class="nav-link" id="nav-tv">TV Shows</a></li>
+            <li><a href="#" class="nav-link" id="nav-movies">Movies</a></li>
+            <li><a href="#" class="nav-link" id="nav-popular">New & Popular</a></li>
+            <li><a href="#" class="nav-link" id="nav-mylist">My List</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- Right Navigation Utilities -->
+      <div class="right-nav">
+        <!-- Search bar -->
+        <div class="search-box-container" id="search-box-container">
+          <button class="search-btn" id="search-btn" aria-label="Open search bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <input type="text" class="search-input" id="search-input" placeholder="Titles, people, genres..." aria-label="Search titles">
+        </div>
+
+        <!-- Light/Dark Mode Toggle -->
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle light and dark mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Notifications -->
+        <div class="notifications-dropdown-container">
+          <button class="notification-btn" id="notification-btn" aria-label="View notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notification-badge">3</span>
+          </button>
+          <div class="notifications-dropdown" id="notifications-dropdown">
+            <div class="dropdown-header">Recent Notifications</div>
+            <ul class="notification-list">
+              <li>
+                <a href="#" class="notification-item">
+                  <div class="notification-thumb"><img src="https://picsum.photos/100/60?random=1" alt="Stranger Things thumbnail" style="width:100%;height:100%;object-fit:cover;"></div>
+                  <div class="notification-content">
+                    <p class="notification-text">New Episode of <strong>Stranger Things</strong> is now live!</p>
+                    <span class="notification-time">2 hours ago</span>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="notification-item">
+                  <div class="notification-thumb"><img src="https://picsum.photos/100/60?random=2" alt="Wednesday thumbnail" style="width:100%;height:100%;object-fit:cover;"></div>
+                  <div class="notification-content">
+                    <p class="notification-text">Trending: <strong>Wednesday</strong> has entered the Top 10.</p>
+                    <span class="notification-time">1 day ago</span>
+                  </div>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="notification-item">
+                  <div class="notification-thumb"><img src="https://picsum.photos/100/60?random=3" alt="Squid Game thumbnail" style="width:100%;height:100%;object-fit:cover;"></div>
+                  <div class="notification-content">
+                    <p class="notification-text">Because you watched <strong>Squid Game</strong>: Recommended <strong>Dark</strong>.</p>
+                    <span class="notification-time">2 days ago</span>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TMDB API Settings Button -->
+        <button class="nav-icon-btn" id="tmdb-settings-btn" aria-label="TMDB Integration Settings" style="background:transparent; border:none; color:white; font-size:1.15rem; cursor:pointer; padding:5px; transition:color 0.2s; display:flex; align-items:center; justify-content:center;">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+
+        <!-- User Profile Dropdown -->
+        <div class="profile-dropdown-container">
+          <button class="profile-btn" id="profile-btn" aria-label="Open profile settings">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="User Profile Avatar" class="profile-avatar">
+            <i class="fa-solid fa-caret-down dropdown-arrow"></i>
+          </button>
+          <div class="profile-dropdown" id="profile-dropdown">
+            <div class="dropdown-user-info">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="dropdown-avatar">
+              <span class="profile-username">Alex Mercer</span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <ul class="dropdown-links">
+              <li><a href="#" class="dropdown-link"><i class="fa-solid fa-user"></i>Account</a></li>
+              <li><a href="#" class="dropdown-link"><i class="fa-solid fa-circle-question"></i>Help Center</a></li>
+              <li><a href="#" class="dropdown-link"><i class="fa-solid fa-gear"></i>Settings</a></li>
+              <li><a href="#" class="dropdown-link text-highlight" id="my-list-quicklink"><i class="fa-solid fa-heart"></i>My Favorite List</a></li>
+            </ul>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-signout"><i class="fa-solid fa-right-from-bracket"></i>Sign out of Netflix</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="#" class="mobile-nav-link active">Home</a></li>
+        <li><a href="#" class="mobile-nav-link">TV Shows</a></li>
+        <li><a href="#" class="mobile-nav-link">Movies</a></li>
+        <li><a href="#" class="mobile-nav-link">New & Popular</a></li>
+        <li><a href="#" class="mobile-nav-link">My List</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+    
+    <!-- Hero Spotlight Section -->
+    <section class="hero-section" id="hero-showcase" aria-label="Featured Content">
+      <div class="hero-bg-wrapper">
+        <img src="images/hero_banner.png" alt="Stranger Things Spotlight Banner" class="hero-bg-img" id="hero-banner-img">
+        <div class="hero-overlay-top"></div>
+        <div class="hero-overlay-left"></div>
+        <div class="hero-overlay-bottom"></div>
+      </div>
+      <div class="hero-content-container">
+        <div class="hero-badge">
+          <span class="badge-icon"><i class="fa-solid fa-clapperboard"></i></span>
+          <span class="badge-text">NETFLIX ORIGINAL SERIES</span>
+        </div>
+        <h1 class="hero-title" id="hero-title-text">STRANGER THINGS</h1>
+        <div class="hero-meta-row">
+          <span class="match-badge">99% Match</span>
+          <span class="meta-item">2022</span>
+          <span class="age-badge">TV-14</span>
+          <span class="meta-item">4 Seasons</span>
+          <span class="quality-badge font-outfit">Ultra HD 4K</span>
+        </div>
+        <p class="hero-description" id="hero-desc-text">
+          When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.
+        </p>
+        <div class="hero-action-buttons">
+          <button class="hero-btn play-btn" id="hero-play-btn" aria-label="Play Stranger Things">
+            <i class="fa-solid fa-play"></i><span>Play</span>
+          </button>
+          <button class="hero-btn info-btn" id="hero-info-btn" aria-label="More Information about Stranger Things">
+            <i class="fa-solid fa-circle-info"></i><span>More Info</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Row Sliders -->
+    <section class="rows-container" id="rows-wrapper" aria-label="Movie Categories">
+      <!-- JavaScript will inject category rows here -->
+      <!-- Shimmer Skeleton Loaders displayed initially -->
+      <div class="shimmer-row-loader">
+        <div class="shimmer-title"></div>
+        <div class="shimmer-cards-container">
+          <div class="shimmer-card"></div>
+          <div class="shimmer-card"></div>
+          <div class="shimmer-card"></div>
+          <div class="shimmer-card"></div>
+          <div class="shimmer-card"></div>
+          <div class="shimmer-card"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detailed More Info Modal Overlay -->
+  <div class="modal-overlay" id="detail-modal" aria-hidden="true" role="dialog">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close details dialog">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <!-- Modal Header Banner -->
+      <div class="modal-hero-banner">
+        <div class="modal-bg-wrapper">
+          <img src="" alt="" class="modal-bg-img" id="modal-banner-img">
+          <div class="modal-banner-overlay-bottom"></div>
+        </div>
+        <div class="modal-banner-content">
+          <h2 class="modal-title" id="modal-title-text">Movie Title</h2>
+          <div class="modal-banner-actions">
+            <button class="modal-btn modal-play-btn" id="modal-action-play">
+              <i class="fa-solid fa-play"></i>Play
+            </button>
+            <button class="modal-circle-btn" id="modal-action-mylist" aria-label="Add to My List">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <button class="modal-circle-btn" id="modal-action-like" aria-label="Like content">
+              <i class="fa-regular fa-thumbs-up"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Detailed Metadata -->
+      <div class="modal-details-grid">
+        <div class="modal-details-left">
+          <div class="modal-meta-row">
+            <span class="match-badge" id="modal-match-rate">98% Match</span>
+            <span class="meta-item" id="modal-year">2026</span>
+            <span class="age-badge" id="modal-rating">TV-MA</span>
+            <span class="meta-item" id="modal-duration">2h 15m</span>
+            <span class="quality-badge">HD</span>
+          </div>
+          <p class="modal-description" id="modal-description-text">
+            Detailed storyline synopsis goes here.
+          </p>
+        </div>
+        <div class="modal-details-right">
+          <p class="modal-info-line">
+            <span class="info-label">Cast:</span> <span class="info-value" id="modal-cast-list">Actor 1, Actor 2, Actor 3</span>
+          </p>
+          <p class="modal-info-line">
+            <span class="info-label">Creators:</span> <span class="info-value" id="modal-creators-list">Creator Name</span>
+          </p>
+          <p class="modal-info-line">
+            <span class="info-label">Genres:</span> <span class="info-value" id="modal-genres-list">Sci-Fi, Action, Thriller</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- More Like This Grid -->
+      <div class="modal-recommendations">
+        <h3 class="rec-section-title">More Like This</h3>
+        <div class="rec-grid" id="modal-recommendations-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Scroll back to top of page">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <!-- Page Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <!-- Social Media Links -->
+      <div class="footer-socials">
+        <a href="#" aria-label="CineFlow on Facebook" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="CineFlow on Instagram" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="CineFlow on Twitter" class="social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="CineFlow on Youtube" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+
+      <!-- Link Columns -->
+      <div class="footer-links-grid">
+        <ul class="footer-link-col">
+          <li><a href="#">Audio Description</a></li>
+          <li><a href="#">Investor Relations</a></li>
+          <li><a href="#">Legal Notices</a></li>
+          <li><a href="#">Cookie Preferences</a></li>
+        </ul>
+        <ul class="footer-link-col">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Jobs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Corporate Information</a></li>
+        </ul>
+        <ul class="footer-link-col">
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Consumer Disclosures</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+        <ul class="footer-link-col">
+          <li><a href="#">Media Center</a></li>
+          <li><a href="#">Redeem Gift Cards</a></li>
+          <li><a href="#">Privacy Choices</a></li>
+          <li><a href="#">Service Status</a></li>
+        </ul>
+      </div>
+
+      <!-- Footer Bottom Details -->
+      <div class="footer-bottom">
+        <div class="language-selector-wrapper">
+          <select id="lang-select" class="lang-select" aria-label="Select Language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+        <p class="copyright-text">&copy; 2026 Netflix Streaming Clone. All rights reserved. Designed for portfolios and demonstration purposes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TMDB API Integration Settings Modal -->
+  <div class="modal-overlay" id="tmdb-settings-modal" aria-hidden="true" style="z-index:900;">
+    <div class="modal-container" style="max-width: 450px; padding: 30px; background:#181818; border-radius:8px; border:1px solid #2b2b2b; box-shadow:0 10px 30px rgba(0,0,0,0.85); position:relative;">
+      <button class="modal-close-btn" id="tmdb-modal-close-btn" aria-label="Close settings" style="top:15px; right:15px; background:none; border:none; color:#aaa; font-size:1.6rem; cursor:pointer;">&times;</button>
+      <h2 style="font-family:var(--font-family-heading); margin-bottom:15px; color:white; font-size:1.6rem;">TMDB Integration</h2>
+      <p style="color:var(--text-secondary); font-size:0.9rem; line-height:1.5; margin-bottom:20px;">
+        Provide your <strong>The Movie Database (TMDB) API Key (v3)</strong> to fetch live movies, TV series, official backdrops, and trending categories dynamically.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
+        <label for="tmdb-api-key-input" style="color:white; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">API Key (v3)</label>
+        <input type="text" id="tmdb-api-key-input" placeholder="e.g. 8265bd1679663a7ea12ac168..." style="width:100%; padding:12px; border-radius:4px; border:1px solid #333; background:#222; color:white; font-size:0.95rem; font-family:monospace; box-sizing:border-box;">
+      </div>
+      <div style="display:flex; gap:12px; justify-content:flex-end;">
+        <button id="tmdb-clear-btn" class="hero-btn info-btn" style="padding:10px 20px; font-size:0.9rem; margin-top:0; border-radius:4px;">Clear Key</button>
+        <button id="tmdb-save-btn" class="hero-btn play-btn" style="padding:10px 24px; font-size:0.9rem; margin-top:0; border-radius:4px; background-color:var(--accent-color); color:white;">Save & Load</button>
+      </div>
+      <p style="margin-top:25px; font-size:0.8rem; color:var(--text-muted); text-align:center; border-top:1px solid #282828; padding-top:15px; margin-bottom:0;">
+        Don't have a key? Sign up for free at <a href="https://www.themoviedb.org/" target="_blank" style="color:var(--accent-color); text-decoration:underline;">themoviedb.org</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
